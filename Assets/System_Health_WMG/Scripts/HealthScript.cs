@@ -1,51 +1,45 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Healthsystem.components
+namespace WMG_HealthSystem.Math
 {
 
 
     public class HealthScript : MonoBehaviour
     {
-
-        [SerializeField] float health;
-        [SerializeField] float minHealth;
-        [SerializeField] float maxHealth;
-        float maxHPUp;
-        float healthRegen;
-        float healthRegenLength;
-        float damage;
+        [SerializeField]
+        HealthSystemStruct healthData;
 
         private void Update()
         {
-            Mathf.Clamp(health, minHealth, maxHealth);
+            Mathf.Clamp(healthData.Health , healthData.MinHealth , healthData.MaxHealth);
         }
         //this damages you
         public void Damage()
         {
-            health -= damage;
+            healthData.Health -= healthData.Damage;
         }
 
         
         //this heals you
         public void HealOverTime()
         {
-            for(float i = 0; i < healthRegenLength; i++)
+            for(float i = 0; i < healthData.HealthRegenLength; i++)
             {
-                health =+ healthRegen;
+                healthData.Health = +healthData.HealthRegen;
             }
         }
         public void HealOnDamagedByEnemy()
         {
-            float heal = damage * -1;
-            health -= heal;
+            float heal = healthData.Damage * -1;
+            healthData.Health -= heal;
         }
 
         //this increases max health
 
         public void MaxHealthUp()
         {
-            maxHealth += maxHPUp;
+            healthData.MaxHealth += healthData.MaxHPUp;
         }
 
 
