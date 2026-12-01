@@ -8,12 +8,31 @@ namespace WMG_HealthSystem.Math
     public class HealthScript : MonoBehaviour
     {
         [SerializeField]
+        
         HealthSystemStruct healthData;
+
+        
+        private void Start()
+        {
+            //healthData.tiervalue = 
+            MaxHealthUpOnStart();
+        }
+
+        public void MaxHealthUpOnStart()
+        {
+
+            if (healthData.tiervalue.TryGetValue(healthData.tier, out int val))
+            {
+                healthData.MaxHealth = healthData.MaxHealthDefault + (val * 250);
+            }
+        }
 
         private void Update()
         {
+
             Mathf.Clamp(healthData.Health , healthData.MinHealth , healthData.MaxHealth);
         }
+        
         //this damages you
         public void Damage()
         {
@@ -37,14 +56,13 @@ namespace WMG_HealthSystem.Math
 
         //this increases max health
 
-        public void MaxHealthUp()
-        {
-            healthData.MaxHealth += healthData.MaxHPUp;
-        }
+         
 
 
 
 
 
     }
+
+
 }

@@ -148,9 +148,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4da630d8205458d4c845a67a74ad58e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Healthsystem.components.HealthScript
-  health: 50
-  minHealth: 0
-  maxHealth: 100
+  healthData:
+    MaxHealthDefault: 1000
+    MaxHealth: 0
+    Health: 0
+    MinHealth: 0
+    MaxHPUp: 0
+    HealthRegen: 0
+    HealthRegenLength: 0
+    Damage: 0
+    tier: 0
 --- !u!4 &87469010
 Transform:
   m_ObjectHideFlags: 0
