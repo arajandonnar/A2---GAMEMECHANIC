@@ -129,7 +129,6 @@ GameObject:
   m_Component:
   - component: {fileID: 87469010}
   - component: {fileID: 87469009}
-  - component: {fileID: 87469011}
   m_Layer: 0
   m_Name: player
   m_TagString: Untagged
@@ -152,13 +151,20 @@ MonoBehaviour:
   healthData:
     MaxHealthDefault: 1000
     MaxHealth: 0
-    Health: 0
+    Health: 100
     MinHealth: 0
-    MaxHPUp: 0
     HealthRegen: 0
     HealthRegenLength: 0
-    Damage: 0
+    Damage: 101
+    DamageOverTime: 0
+    HealthDOTLength: 0
     Tier: 5
+    ArmourPC: 0
+    ArmourFlat: 0
+    Shield: 100
+    ShieldMin: 0
+    ShieldMax: 1000
+  remainingDamage: 0
 --- !u!4 &87469010
 Transform:
   m_ObjectHideFlags: 0
@@ -174,18 +180,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &87469011
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 87469008}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 25280cfce54f6554dac916a7806af3ba, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Junkscript
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
