@@ -14,17 +14,14 @@ namespace WMG_HealthSystem.Math
         
         private void Start()
         {
-            //healthData.tiervalue = 
-            MaxHealthUpOnStart();
+            
         }
 
-        public void MaxHealthUpOnStart()
+        public void MaxHealthSet()
         {
 
-            if (healthData.tiervalue.TryGetValue(healthData.tier, out int val))
-            {
-                healthData.MaxHealth = healthData.MaxHealthDefault + (val * 250);
-            }
+            healthData.MaxHealth = healthData.MaxHealthDefault + (healthData.Tier * 250);
+            
         }
 
         private void Update()
@@ -36,7 +33,7 @@ namespace WMG_HealthSystem.Math
         //this damages you
         public void Damage()
         {
-            healthData.Health -= healthData.Damage;
+            Mathf.Clamp(healthData.Health -= healthData.Damage, healthData.MinHealth, healthData.MaxHealth);
         }
 
         
@@ -45,16 +42,17 @@ namespace WMG_HealthSystem.Math
         {
             for(float i = 0; i < healthData.HealthRegenLength; i++)
             {
-                healthData.Health = +healthData.HealthRegen;
+                Mathf.Clamp(healthData.Health += healthData.HealthRegen, healthData.MinHealth, healthData.MaxHealth);
             }
         }
-        public void HealOnDamagedByEnemy()
-        {
-            float heal = healthData.Damage * -1;
-            healthData.Health -= heal;
-        }
+        
 
-        //this increases max health
+
+
+
+
+
+       
 
          
 
