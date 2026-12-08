@@ -129,6 +129,8 @@ GameObject:
   m_Component:
   - component: {fileID: 87469010}
   - component: {fileID: 87469009}
+  - component: {fileID: 87469012}
+  - component: {fileID: 87469011}
   m_Layer: 0
   m_Name: player
   m_TagString: Untagged
@@ -155,16 +157,17 @@ MonoBehaviour:
     MinHealth: 0
     HealthRegen: 0
     HealthRegenLength: 0
-    Damage: 101
+    Damage: 150
     DamageOverTime: 0
     HealthDOTLength: 0
     Tier: 5
-    ArmourPC: 0
-    ArmourFlat: 0
+    ArmourPC: 0.1
+    ArmourFlat: 20
     Shield: 100
     ShieldMin: 0
     ShieldMax: 1000
   remainingDamage: 0
+  newDamage: 0
 --- !u!4 &87469010
 Transform:
   m_ObjectHideFlags: 0
@@ -180,6 +183,161 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &87469011
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 87469008}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fee931c58bc0dd14f94ecfe8e06ee231, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::cheese_script
+  healthScript: {fileID: 87469009}
+--- !u!114 &87469012
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 87469008}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.PlayerInput
+  m_Actions: {fileID: -944628639613478452, guid: f0edf1e45628cf84da90484633ca02f8, type: 3}
+  m_NotificationBehavior: 2
+  m_UIInputModule: {fileID: 0}
+  m_DeviceLostEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_DeviceRegainedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_ControlsChangedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_ActionEvents:
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 87469011}
+        m_TargetAssemblyTypeName: cheese_script, Assembly-CSharp
+        m_MethodName: CheeseDamaged
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: db26f657-10e9-4a8c-8e90-b02cf013f216
+    m_ActionName: 'Main/damage[/Keyboard/q]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 87469011}
+        m_TargetAssemblyTypeName: cheese_script, Assembly-CSharp
+        m_MethodName: CheeseHealed
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 0745dfbf-9ec2-4fa7-bf24-8b0dc61cc8e9
+    m_ActionName: 'Main/heal[/Keyboard/e]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 87469011}
+        m_TargetAssemblyTypeName: cheese_script, Assembly-CSharp
+        m_MethodName: DebugLogger
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: b219c6db-7a64-44de-9816-2b1de0a8388d
+    m_ActionName: 'Main/Debugger[/Keyboard/w]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 87469011}
+        m_TargetAssemblyTypeName: cheese_script, Assembly-CSharp
+        m_MethodName: AddFLatArmour
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: c95d4d0d-03a9-4d5e-b1f7-c1bbca7e1155
+    m_ActionName: 'Main/addflatarmour[/Keyboard/x]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 87469011}
+        m_TargetAssemblyTypeName: cheese_script, Assembly-CSharp
+        m_MethodName: TakeFlatArmour
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: cf0dfc53-dfcf-476b-a5f3-8aaadb92861d
+    m_ActionName: 'Main/takeflatarmour[/Keyboard/z]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 87469011}
+        m_TargetAssemblyTypeName: cheese_script, Assembly-CSharp
+        m_MethodName: AddPercentileArmour
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 4424b039-306b-4ce7-913c-9579e309b76f
+    m_ActionName: 'Main/addpercentilearmour[/Keyboard/v]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 87469011}
+        m_TargetAssemblyTypeName: cheese_script, Assembly-CSharp
+        m_MethodName: TakePercentileArmour
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 0eb74d17-282e-450c-a9e6-822506f6fbe4
+    m_ActionName: 'Main/takepercentilearmour[/Keyboard/c]'
+  m_NeverAutoSwitchControlSchemes: 0
+  m_DefaultControlScheme: 
+  m_DefaultActionMap: Main
+  m_SplitScreenIndex: -1
+  m_Camera: {fileID: 0}
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0

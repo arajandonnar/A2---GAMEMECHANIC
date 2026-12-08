@@ -2,64 +2,87 @@ using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 
-namespace WMG_HealthSystem.HealthMath
+namespace WMG_HealthSystem.HealthMathScript
 {
 
 
     public class HealthScript : MonoBehaviour
     {
-        [SerializeField]
-        
-        HealthSystemStruct healthData;
+        [SerializeField] HealthSystemStruct healthData;
 
-        [SerializeField]
-        float remainingDamage;
+        [SerializeField] float flatArmourValue;
+        [SerializeField] float percentageArmourValue;
+        [SerializeField] float remainingDamage;
+        public float newDamage;
+
+
         private void Start()
         {
-            healthData.Health = healthData.MaxHealth;
-            Damage();
+
+            MaxHealthSet();
+
+
+            
         }
 
         
 
         private void Update()
         {
-            Debug.Log("maxshield:" + healthData.ShieldMax);
+            
             
         }
 
+        public void DebugMyDude()
+        {
+            Debug.Log("FlatArmour" + healthData.ArmourFlat);
+            Debug.Log("percentageArmour" + healthData.ArmourPC);
+        }
         //this sets your Max Health
         public void MaxHealthSet()
         {
 
             healthData.MaxHealth = healthData.MaxHealthDefault + (healthData.Tier * 250);
-
+            Debug.Log("MAXHEALTH:" + healthData.MaxHealth);
         }
         //this damages you
         public void Damage()
         {
-            for (float i = 0; i < 2; i++) 
-            {
-                if (healthData.Shield > 0)
-                {
-
-                     remainingDamage += (healthData.Shield - healthData.Damage) * -1;
-                    Mathf.Clamp(healthData.Shield -= healthData.Damage, healthData.ShieldMin, healthData.ShieldMax);
-
-
-                }
-                if(healthData.Shield == 0)
-                {
-                    if(remainingDamage > 0 )
-                    {
-                        Mathf.Clamp(healthData.Health -= remainingDamage, healthData.MinHealth, healthData.MaxHealth);
-                        remainingDamage = 0;
-                    }
-                }
-            }
             
-        }
+            newDamage = healthData.Damage - healthData.ArmourFlat - (healthData.Damage * healthData.ArmourPC); 
 
+            if (healthData.Shield == 0)
+            {
+
+             healthData.Health = Mathf.Clamp(healthData.Health - newDamage, healthData.MinHealth, healthData.MaxHealth);
+             
+            }
+
+            if (healthData.Shield != 0)
+            {
+
+                remainingDamage += (healthData.Shield - newDamage);
+                healthData.Shield = Mathf.Clamp(healthData.Shield - newDamage, healthData.ShieldMin, healthData.ShieldMax);
+                if (remainingDamage != 0)
+                {
+                    healthData.Health = Mathf.Clamp(healthData.Health - (remainingDamage * -1), healthData.MinHealth, healthData.MaxHealth);
+                    remainingDamage = 0;
+                }
+
+            }
+
+            
+
+            Debug.Log("Health:" + healthData.Health);
+            Debug.Log("Shield:" + healthData.Shield);
+
+
+        }
+        //heals you for a percentage of your max amount of hp
+        public void Heal()
+        {
+            healthData.Health = Mathf.Clamp(healthData.Health += healthData.MaxHealth / 10, healthData.MinHealth, healthData.MaxHealth);
+        }
         
         //this heals you over time
         public void HealOverTime()
@@ -81,6 +104,27 @@ namespace WMG_HealthSystem.HealthMath
             }
         }
 
+        //this is the armour adders and taker for 
+        //adds flat armour
+        public void AFA()
+        {
+            healthData.ArmourFlat = Mathf.Clamp(healthData.ArmourFlat + flatArmourValue, 0, 1000000);
+        }
+        //takes flat armour
+        public void TFA()
+        {
+            healthData.ArmourFlat = Mathf.Clamp(healthData.ArmourFlat - flatArmourValue, 0, 1000000);
+        }
+        //adds percentage armour
+        public void APcA()
+        {
+            healthData.ArmourPC = Mathf.Clamp(healthData.ArmourPC + percentageArmourValue, 0, 1);
+        }
+        //takes percentage armour
+        public void TPcA()
+        {
+            healthData.ArmourPC = Mathf.Clamp(healthData.ArmourPC - percentageArmourValue, 0, 1);
+        }
 
 
 
@@ -88,9 +132,8 @@ namespace WMG_HealthSystem.HealthMath
 
 
 
-       
 
-         
+
 
 
 

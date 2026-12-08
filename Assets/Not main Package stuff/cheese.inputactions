@@ -1,0 +1,174 @@
+{
+    "version": 1,
+    "name": "cheese",
+    "maps": [
+        {
+            "name": "Main",
+            "id": "a4c833c5-a184-4bc3-b185-ff27ea7d7680",
+            "actions": [
+                {
+                    "name": "damage",
+                    "type": "Button",
+                    "id": "db26f657-10e9-4a8c-8e90-b02cf013f216",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "heal",
+                    "type": "Button",
+                    "id": "0745dfbf-9ec2-4fa7-bf24-8b0dc61cc8e9",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "Debugger",
+                    "type": "Button",
+                    "id": "b219c6db-7a64-44de-9816-2b1de0a8388d",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "addflatarmour",
+                    "type": "Button",
+                    "id": "c95d4d0d-03a9-4d5e-b1f7-c1bbca7e1155",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "takeflatarmour",
+                    "type": "Button",
+                    "id": "cf0dfc53-dfcf-476b-a5f3-8aaadb92861d",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "addpercentilearmour",
+                    "type": "Button",
+                    "id": "4424b039-306b-4ce7-913c-9579e309b76f",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "takepercentilearmour",
+                    "type": "Button",
+                    "id": "0eb74d17-282e-450c-a9e6-822506f6fbe4",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "fcdfada9-2f0a-4772-bc87-020a077789c4",
+                    "path": "<Keyboard>/q",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "damage",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "40b3b805-5b47-4a82-9961-8c7a6c27fbd6",
+                    "path": "<Keyboard>/e",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "heal",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "65ed618b-6596-428f-9f17-5df3f5246fb2",
+                    "path": "<Keyboard>/w",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Debugger",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "35dcfa81-0568-421d-b243-a1240a915590",
+                    "path": "<Keyboard>/x",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "addflatarmour",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "3860435f-bc57-45e5-bdba-4ee4566c44b9",
+                    "path": "<Keyboard>/z",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "takeflatarmour",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "d25852f5-c9b7-4c43-b6aa-6e14a5d75263",
+                    "path": "<Keyboard>/v",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "addpercentilearmour",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "f4ecfb23-70c3-4958-8a86-74f4500845a5",
+                    "path": "<Keyboard>/c",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "takepercentilearmour",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
+    "controlSchemes": [
+        {
+            "name": "cheese",
+            "bindingGroup": "cheese",
+            "devices": [
+                {
+                    "devicePath": "<Keyboard>",
+                    "isOptional": false,
+                    "isOR": false
+                }
+            ]
+        }
+    ]
+}
